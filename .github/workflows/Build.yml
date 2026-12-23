@@ -15,18 +15,15 @@ jobs:
         run: |
           mkdir -p src_project
           unzip -o *.zip -d src_project
-          # Agar zip ichida bitta asosiy papka bo'lsa, uni topib o'sha yerdan build qiladi
           PROJECT_DIR=$(find src_project -maxdepth 2 -name "settings.gradle*" -exec dirname {} \; | head -n 1)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "Found project at: $PROJECT_DIR"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Build Debug APK
         run: |
